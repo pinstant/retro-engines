@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/libretro/beetle-ngp-libretro",
+  "commit": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
+  "patches": [
+    "Replace STL cheat-table containers with a private POD array; no optional cheat functionality is removed.",
+    "Use C limits.h in Blip_Buffer instead of hosted C++ climits.",
+    "Validate saved flash lengths and cartridge address ranges before restoring."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "role": "game-packaging",
+  "source": "https://commons.wikimedia.org/wiki/File:Flash_logo.PNG",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Flash_logo.PNG",
+  "author": "Macromedia",
+  "status": "PD-textlogo as recorded by Wikimedia Commons; trademark retained",
+  "sha256": {
+    "original.png": "e58f813805539e0245983ef9bc9dd8a7c3c72fd093049d11b06911522a774d57",
+    "platform-light.png": "9460f2a71f602eb674e191b14f6a14f1dea5ccd78845d7583ba2cd5c9d769681",
+    "platform-wordmark-source.py": "8801fea863d4890c5515248b22698348186f79f31f63a453ff6ae427ade6239c"
+  },
+  "preferred": "platform-light.png",
+  "platform_identity": "Existing Pinstant Flash category wordmark currently used by Ending v4 and the Ruffle project; original project artwork, not Adobe/Macromedia branding",
+  "platform_source": "platform-wordmark-source.py (retained original source from the Ruffle project)"
+}

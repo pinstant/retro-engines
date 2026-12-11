@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/Tixul/NgpCraft_MCP",
+  "commit": "9a9cb7f5b2c5640a7e13aa8b6a0fb597065a3a54",
+  "subdirectory": "vendor/ngpcraft_toolchain",
+  "license": "MIT",
+  "patches": []
+}

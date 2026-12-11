@@ -1,0 +1,181 @@
+{
+  "sdk_min": "1.0.0-rc12",
+  "manifest": {
+    "id": "org.pinstant.engine.gba",
+    "title": "Game Boy Advance Engine",
+    "version": 3,
+    "version_name": "0.1.2-preview",
+    "creator": {
+      "id": "madninja",
+      "name": "mad ninja"
+    },
+    "category": "Engines",
+    "age_rating": {
+      "system": "PEGI",
+      "value": 3
+    },
+    "description": "Native Game Boy Advance cartridge engine powered by mGBA. Arrows/D-pad move; Z/X are B/A; A/D are L/R; Enter is Start; right Shift is Select. F5 saves a state, F8 restores it and F6 resets. Home opens the system menu. Built-in HLE startup; no external BIOS required. All connected controllers operate player one; local multiplayer is not included in this initial port.",
+    "license": "MPL-2.0",
+    "links": [
+      {
+        "type": "source",
+        "url": "https://pinstant.ezmuze.co.uk/files/packages/org.pinstant.engine.gba/org.pinstant.engine.gba-3.tar.zst",
+        "label": "Complete corresponding source in the engine package"
+      }
+    ],
+    "media": {
+      "icon": "media/icon.png",
+      "hero": "media/hero.png",
+      "logo": "media/logo.png",
+      "card": "media/card.png",
+      "cover": "media/cover.png"
+    },
+    "type": "engine",
+    "provides": [
+      {
+        "format": "gba",
+        "name": "Game Boy Advance",
+        "kind": "system",
+        "extensions": [
+          ".gba"
+        ],
+        "format_api": 1,
+        "system": {
+          "name": "Game Boy Advance",
+          "maker": "Nintendo",
+          "year": 2001,
+          "generation": 6,
+          "description": "The Game Boy Advance is a 32-bit cartridge handheld with a 240 by 160 colour display and an ARM7TDMI processor.",
+          "media": {
+            "icon": "media/systems/gba/icon.png",
+            "hero": "media/systems/gba/hero.png",
+            "logo": "media/systems/gba/logo.png",
+            "card": "media/systems/gba/card.png"
+          }
+        }
+      }
+    ]
+  },
+  "build": {
+    "sources": [
+      "../../src/gba.c",
+      "../../src/mgba-platform.c",
+      "../../src/state.c",
+      "../../vendor/mgba/src/arm/arm.c",
+      "../../vendor/mgba/src/arm/decoder-arm.c",
+      "../../vendor/mgba/src/arm/decoder-thumb.c",
+      "../../vendor/mgba/src/arm/decoder.c",
+      "../../vendor/mgba/src/arm/isa-arm.c",
+      "../../vendor/mgba/src/arm/isa-thumb.c",
+      "../../vendor/mgba/src/core/bitmap-cache.c",
+      "../../vendor/mgba/src/core/cache-set.c",
+      "../../vendor/mgba/src/core/cheats.c",
+      "../../vendor/mgba/src/core/config.c",
+      "../../vendor/mgba/src/core/core.c",
+      "../../vendor/mgba/src/core/interface.c",
+      "../../vendor/mgba/src/core/log.c",
+      "../../vendor/mgba/src/core/serialize.c",
+      "../../vendor/mgba/src/core/tile-cache.c",
+      "../../vendor/mgba/src/core/timing.c",
+      "../../vendor/mgba/src/gba/../gb/audio.c",
+      "../../vendor/mgba/src/gba/audio.c",
+      "../../vendor/mgba/src/gba/bios.c",
+      "../../vendor/mgba/src/gba/cart/ereader.c",
+      "../../vendor/mgba/src/gba/cart/gpio.c",
+      "../../vendor/mgba/src/gba/cart/matrix.c",
+      "../../vendor/mgba/src/gba/cart/unlicensed.c",
+      "../../vendor/mgba/src/gba/cart/vfame.c",
+      "../../vendor/mgba/src/gba/cheats.c",
+      "../../vendor/mgba/src/gba/cheats/codebreaker.c",
+      "../../vendor/mgba/src/gba/cheats/gameshark.c",
+      "../../vendor/mgba/src/gba/cheats/parv3.c",
+      "../../vendor/mgba/src/gba/core.c",
+      "../../vendor/mgba/src/gba/dma.c",
+      "../../vendor/mgba/src/gba/gba.c",
+      "../../vendor/mgba/src/gba/hle-bios.c",
+      "../../vendor/mgba/src/gba/input.c",
+      "../../vendor/mgba/src/gba/io.c",
+      "../../vendor/mgba/src/gba/memory.c",
+      "../../vendor/mgba/src/gba/overrides.c",
+      "../../vendor/mgba/src/gba/renderers/cache-set.c",
+      "../../vendor/mgba/src/gba/renderers/common.c",
+      "../../vendor/mgba/src/gba/renderers/software-bg.c",
+      "../../vendor/mgba/src/gba/renderers/software-mode0.c",
+      "../../vendor/mgba/src/gba/renderers/software-obj.c",
+      "../../vendor/mgba/src/gba/renderers/video-software.c",
+      "../../vendor/mgba/src/gba/savedata.c",
+      "../../vendor/mgba/src/gba/serialize.c",
+      "../../vendor/mgba/src/gba/sharkport.c",
+      "../../vendor/mgba/src/gba/sio.c",
+      "../../vendor/mgba/src/gba/sio/gbp.c",
+      "../../vendor/mgba/src/gba/timer.c",
+      "../../vendor/mgba/src/gba/video.c",
+      "../../vendor/mgba/src/third-party/inih/ini.c",
+      "../../vendor/mgba/src/util/audio-buffer.c",
+      "../../vendor/mgba/src/util/audio-resampler.c",
+      "../../vendor/mgba/src/util/circle-buffer.c",
+      "../../vendor/mgba/src/util/configuration.c",
+      "../../vendor/mgba/src/util/convolve.c",
+      "../../vendor/mgba/src/util/crc32.c",
+      "../../vendor/mgba/src/util/formatting.c",
+      "../../vendor/mgba/src/util/hash.c",
+      "../../vendor/mgba/src/util/interpolator.c",
+      "../../vendor/mgba/src/util/md5.c",
+      "../../vendor/mgba/src/util/patch-fast.c",
+      "../../vendor/mgba/src/util/patch-ips.c",
+      "../../vendor/mgba/src/util/patch-ups.c",
+      "../../vendor/mgba/src/util/patch.c",
+      "../../vendor/mgba/src/util/sha1.c",
+      "../../vendor/mgba/src/util/string.c",
+      "../../vendor/mgba/src/util/table.c",
+      "../../vendor/mgba/src/util/vector.c",
+      "../../vendor/mgba/src/util/vfs.c",
+      "../../vendor/mgba/src/util/vfs/vfs-mem.c",
+      "../../src/main.c",
+      "../../vendor/mgba/src/core/sync.c",
+      "../../vendor/mgba/src/core/map-cache.c",
+      "../../vendor/mgba/src/util/gbk-table.c",
+      "../../config/mgba/version.c"
+    ],
+    "include": [
+      "../../src",
+      "../../config/mgba",
+      "../../vendor/mgba/include",
+      "../../vendor/mgba/src"
+    ],
+    "defines": [
+      "M_CORE_GBA",
+      "MINIMAL_CORE=2",
+      "DISABLE_THREADING",
+      "COLOR_16_BIT",
+      "COLOR_5_6_5",
+      "PINSTANT_NATIVE",
+      "EM_SYSTEM=0",
+      "HAVE_STRDUP",
+      "HAVE_LOCALTIME_R"
+    ],
+    "cflags": [
+      "-Wall",
+      "-O3",
+      "-fwrapv"
+    ],
+    "libs": [],
+    "stack_size": 2097152,
+    "data": [
+      {
+        "from": "../../source/engine-source.zip",
+        "to": "source/engine-source.zip"
+      },
+      {
+        "from": "../../THIRD_PARTY.md",
+        "to": "source/THIRD_PARTY.md"
+      }
+    ],
+    "licenses": [
+      "../../licenses/Pinstant-MIT.txt",
+      "../../vendor/mgba/LICENSE",
+      "../../licenses/ARTWORK.txt",
+      "../../artwork/fonts/OFL.txt"
+    ]
+  }
+}

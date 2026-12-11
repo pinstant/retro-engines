@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/mgba-emu/mgba",
+  "commit": "134f58970928c8459f628e931f8ce00e70c4912f",
+  "license": "MPL-2.0",
+  "patches": [
+    "Guard POSIX-only header inclusion in freestanding Pinstant builds.",
+    "Use declared C time() for optional state metadata rather than POSIX gettimeofday on Pinstant.",
+    "Supply missing pointer-format macro PRIXPTR for the SDK inttypes subset on AArch64."
+  ]
+}

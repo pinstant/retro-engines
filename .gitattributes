@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve pinned upstream bytes and provenance hashes across Windows/Linux.
+pinstant-sdk/** -text
+vendor/** -text
+artwork/** -text
+games/** -text
+artwork/systems/swf/platform-wordmark-source.py text eol=lf

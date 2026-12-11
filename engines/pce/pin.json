@@ -1,0 +1,163 @@
+{
+  "sdk_min": "1.0.0-rc12",
+  "manifest": {
+    "id": "org.pinstant.engine.pce",
+    "title": "PC Engine Engine",
+    "version": 3,
+    "version_name": "0.1.2-preview",
+    "creator": {
+      "id": "madninja",
+      "name": "mad ninja"
+    },
+    "category": "Engines",
+    "age_rating": {
+      "system": "PEGI",
+      "value": 3
+    },
+    "description": "Native PC Engine cartridge engine for Pinstant. Keyboard and USB controller support. Manual save states are unavailable in this version; use Pinstant suspend/resume. F6 resets. All connected controllers operate player one; local multiplayer is not included in this initial port.",
+    "license": "GPL-2.0-or-later",
+    "links": [
+      {
+        "type": "source",
+        "url": "https://pinstant.ezmuze.co.uk/files/packages/org.pinstant.engine.pce/org.pinstant.engine.pce-3.tar.zst",
+        "label": "Complete corresponding source in the engine package"
+      }
+    ],
+    "media": {
+      "icon": "media/icon.png",
+      "hero": "media/hero.png",
+      "logo": "media/logo.png",
+      "card": "media/card.png",
+      "cover": "media/cover.png"
+    },
+    "type": "engine",
+    "provides": [
+      {
+        "format": "pce",
+        "name": "PC Engine",
+        "kind": "system",
+        "extensions": [
+          ".pce"
+        ],
+        "format_api": 1,
+        "system": {
+          "name": "PC Engine",
+          "maker": "NEC",
+          "year": 1987,
+          "generation": 4,
+          "description": "PC Engine cartridge games, emulated locally on Pinstant.",
+          "media": {
+            "icon": "media/systems/pce/icon.png",
+            "hero": "media/systems/pce/hero.png",
+            "logo": "media/systems/pce/logo.png",
+            "card": "media/systems/pce/card.png"
+          }
+        }
+      }
+    ]
+  },
+  "build": {
+    "sources": [
+      "../../src/libretro-engine.c",
+      "../../src/retro-files.c",
+      "../../src/state.c",
+      "../../vendor/pce/libretro.c",
+      "../../vendor/pce/mednafen/general.c",
+      "../../vendor/pce/mednafen/cdstream.c",
+      "../../vendor/pce/mednafen/mempatcher.c",
+      "../../vendor/pce/mednafen/okiadpcm.c",
+      "../../vendor/pce/mednafen/file.c",
+      "../../vendor/pce/mednafen/settings.c",
+      "../../vendor/pce/mednafen/state.c",
+      "../../vendor/pce/mednafen/mednafen-endian.c",
+      "../../vendor/pce/mednafen/sound/Blip_Buffer.c",
+      "../../vendor/pce/mednafen/hw_misc/arcade_card/arcade_card.c",
+      "../../vendor/pce/mednafen/pce_fast/pcecd_drive.c",
+      "../../vendor/pce/mednafen/pce_fast/pcecd.c",
+      "../../vendor/pce/mednafen/pce_fast/psg.c",
+      "../../vendor/pce/mednafen/pce_fast/huc6280.c",
+      "../../vendor/pce/mednafen/pce_fast/input.c",
+      "../../vendor/pce/mednafen/pce_fast/vdc.c",
+      "../../vendor/pce/mednafen/cdrom/CDAccess.c",
+      "../../vendor/pce/mednafen/cdrom/CDAccess_Image.c",
+      "../../vendor/pce/mednafen/cdrom/CDAccess_CCD.c",
+      "../../vendor/pce/mednafen/cdrom/audioreader.c",
+      "../../vendor/pce/mednafen/cdrom/cdromif.c",
+      "../../vendor/pce/mednafen/cdrom/CDUtility.c",
+      "../../vendor/pce/mednafen/cdrom/lec.c",
+      "../../vendor/pce/mednafen/cdrom/galois.c",
+      "../../vendor/pce/mednafen/cdrom/l-ec.c",
+      "../../vendor/pce/mednafen/cdrom/edc_crc32.c",
+      "../../vendor/pce/mednafen/cdrom/recover-raw.c",
+      "../../vendor/pce/mednafen/tremor/bitwise.c",
+      "../../vendor/pce/mednafen/tremor/block.c",
+      "../../vendor/pce/mednafen/tremor/codebook.c",
+      "../../vendor/pce/mednafen/tremor/floor0.c",
+      "../../vendor/pce/mednafen/tremor/floor1.c",
+      "../../vendor/pce/mednafen/tremor/framing.c",
+      "../../vendor/pce/mednafen/tremor/info.c",
+      "../../vendor/pce/mednafen/tremor/mapping0.c",
+      "../../vendor/pce/mednafen/tremor/mdct.c",
+      "../../vendor/pce/mednafen/tremor/registry.c",
+      "../../vendor/pce/mednafen/tremor/res012.c",
+      "../../vendor/pce/mednafen/tremor/sharedbook.c",
+      "../../vendor/pce/mednafen/tremor/synthesis.c",
+      "../../vendor/pce/mednafen/tremor/vorbisfile.c",
+      "../../vendor/pce/mednafen/tremor/window.c",
+      "../../vendor/pce/libretro-common/compat/compat_strl.c",
+      "../../vendor/pce/libretro-common/compat/compat_posix_string.c",
+      "../../vendor/pce/libretro-common/encodings/encoding_crc32.c",
+      "../../src/main.c"
+    ],
+    "include": [
+      "../../vendor/pce/.",
+      "../../vendor/pce/mednafen",
+      "../../vendor/pce/mednafen/include",
+      "../../vendor/pce/mednafen/hw_sound",
+      "../../vendor/pce/mednafen/hw_cpu",
+      "../../vendor/pce/mednafen/hw_misc",
+      "../../vendor/pce/libretro-common/include",
+      "../../src"
+    ],
+    "defines": [
+      "NEED_CD",
+      "WANT_PCE_FAST_EMU",
+      "MEDNAFEN_VERSION_NUMERIC=931",
+      "STDC_HEADERS",
+      "__STDC_LIMIT_MACROS",
+      "__LIBRETRO__",
+      "_LOW_ACCURACY_",
+      "INLINE=inline",
+      "WANT_32BPP",
+      "NEED_TREMOR",
+      "EM_SYSTEM=1",
+      "EM_MANUAL_STATES=0",
+      "PINSTANT_NATIVE"
+    ],
+    "cflags": [
+      "-O3",
+      "-fwrapv",
+      "-fno-strict-aliasing"
+    ],
+    "libs": [],
+    "stack_size": 2097152,
+    "data": [
+      {
+        "from": "../../source/engine-source.zip",
+        "to": "source/engine-source.zip"
+      },
+      {
+        "from": "../../THIRD_PARTY.md",
+        "to": "source/THIRD_PARTY.md"
+      }
+    ],
+    "licenses": [
+      "../../licenses/Pinstant-MIT.txt",
+      "../../licenses/ARTWORK.txt",
+      "../../artwork/fonts/OFL.txt",
+      "../../vendor/pce/COPYING",
+      "../../licenses/LGPL-2.1.txt",
+      "../../licenses/Tremor-BSD.txt"
+    ]
+  }
+}

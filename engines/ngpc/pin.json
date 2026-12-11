@@ -1,0 +1,144 @@
+{
+  "sdk_min": "1.0.0-rc12",
+  "manifest": {
+    "id": "org.pinstant.engine.ngpc",
+    "title": "Neo Geo Pocket Color Engine",
+    "version": 3,
+    "version_name": "0.1.2-preview",
+    "creator": {
+      "id": "madninja",
+      "name": "mad ninja"
+    },
+    "category": "Engines",
+    "age_rating": {
+      "system": "PEGI",
+      "value": 3
+    },
+    "description": "Native Neo Geo Pocket Color cartridge engine for Pinstant. Keyboard and USB controller support. Manual save states are unavailable in this version; use Pinstant suspend/resume. F6 resets. All connected controllers operate player one; local multiplayer is not included in this initial port.",
+    "license": "GPL-2.0-or-later",
+    "links": [
+      {
+        "type": "source",
+        "url": "https://pinstant.ezmuze.co.uk/files/packages/org.pinstant.engine.ngpc/org.pinstant.engine.ngpc-3.tar.zst",
+        "label": "Complete corresponding source in the engine package"
+      }
+    ],
+    "media": {
+      "icon": "media/icon.png",
+      "hero": "media/hero.png",
+      "logo": "media/logo.png",
+      "card": "media/card.png",
+      "cover": "media/cover.png"
+    },
+    "type": "engine",
+    "provides": [
+      {
+        "format": "ngpc",
+        "name": "Neo Geo Pocket Color",
+        "kind": "system",
+        "extensions": [
+          ".ngc",
+          ".ngp",
+          ".npc"
+        ],
+        "format_api": 1,
+        "system": {
+          "name": "Neo Geo Pocket Color",
+          "maker": "SNK",
+          "year": 1999,
+          "generation": 6,
+          "description": "Neo Geo Pocket Color cartridge games, emulated locally on Pinstant.",
+          "media": {
+            "icon": "media/systems/ngpc/icon.png",
+            "hero": "media/systems/ngpc/hero.png",
+            "logo": "media/systems/ngpc/logo.png",
+            "card": "media/systems/ngpc/card.png"
+          }
+        }
+      }
+    ]
+  },
+  "build": {
+    "sources": [
+      "../../src/libretro-engine.c",
+      "../../src/retro-files.c",
+      "../../src/state.c",
+      "../../vendor/neopop/mednafen/ngp/sound.cpp",
+      "../../vendor/neopop/mednafen/ngp/T6W28_Apu.cpp",
+      "../../vendor/neopop/mednafen/ngp/biosHLE.c",
+      "../../vendor/neopop/mednafen/ngp/bios.c",
+      "../../vendor/neopop/mednafen/ngp/flash.c",
+      "../../vendor/neopop/mednafen/ngp/dma.c",
+      "../../vendor/neopop/mednafen/ngp/gfx.c",
+      "../../vendor/neopop/mednafen/ngp/interrupt.c",
+      "../../vendor/neopop/mednafen/ngp/mem.c",
+      "../../vendor/neopop/mednafen/ngp/rom.c",
+      "../../vendor/neopop/mednafen/ngp/system.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_interpret.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_interpret_dst.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_interpret_reg.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_interpret_single.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_interpret_src.c",
+      "../../vendor/neopop/mednafen/ngp/TLCS-900h/TLCS900h_registers.c",
+      "../../vendor/neopop/mednafen/ngp/rtc.c",
+      "../../vendor/neopop/mednafen/ngp/Z80_interface.c",
+      "../../vendor/neopop/mednafen/hw_cpu/z80-fuse/z80_ops.c",
+      "../../vendor/neopop/mednafen/hw_cpu/z80-fuse/z80.c",
+      "../../vendor/neopop/mednafen/sound/Blip_Buffer.cpp",
+      "../../vendor/neopop/mednafen/sound/Stereo_Buffer.cpp",
+      "../../vendor/neopop/mednafen/mempatcher.cpp",
+      "../../vendor/neopop/mednafen/state.c",
+      "../../vendor/neopop/mednafen/settings.c",
+      "../../vendor/neopop/libretro.c",
+      "../../vendor/neopop/libretro-common/compat/compat_strl.c",
+      "../../vendor/neopop/libretro-common/compat/compat_posix_string.c",
+      "../../src/main.c"
+    ],
+    "include": [
+      "../../vendor/neopop/.",
+      "../../vendor/neopop/mednafen",
+      "../../vendor/neopop/mednafen/include",
+      "../../vendor/neopop/mednafen/intl",
+      "../../vendor/neopop/mednafen/hw_sound",
+      "../../vendor/neopop/mednafen/hw_cpu",
+      "../../vendor/neopop/mednafen/hw_misc",
+      "../../vendor/neopop/libretro-common/include",
+      "../../src"
+    ],
+    "defines": [
+      "WANT_32BPP",
+      "__LIBRETRO__",
+      "STDC_HEADERS",
+      "__STDC_LIMIT_MACROS",
+      "INLINE=inline",
+      "MEDNAFEN_VERSION_NUMERIC=931",
+      "EM_SYSTEM=4",
+      "EM_MANUAL_STATES=0",
+      "PINSTANT_NATIVE"
+    ],
+    "cflags": [
+      "-O3",
+      "-fwrapv",
+      "-fno-strict-aliasing"
+    ],
+    "libs": [],
+    "stack_size": 2097152,
+    "data": [
+      {
+        "from": "../../source/engine-source.zip",
+        "to": "source/engine-source.zip"
+      },
+      {
+        "from": "../../THIRD_PARTY.md",
+        "to": "source/THIRD_PARTY.md"
+      }
+    ],
+    "licenses": [
+      "../../licenses/Pinstant-MIT.txt",
+      "../../licenses/ARTWORK.txt",
+      "../../artwork/fonts/OFL.txt",
+      "../../vendor/neopop/COPYING",
+      "../../licenses/LGPL-2.1.txt"
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "sdk_min": "1.0.0-rc12",
+  "manifest": {
+    "id": "org.pinstant.engine.sg1000",
+    "title": "SG-1000 Engine",
+    "version": 3,
+    "version_name": "0.1.2-preview",
+    "creator": {
+      "id": "madninja",
+      "name": "mad ninja"
+    },
+    "category": "Engines",
+    "age_rating": {
+      "system": "PEGI",
+      "value": 3
+    },
+    "description": "Native SG-1000 cartridge engine for Pinstant. Keyboard and USB controller support. F5 saves a state, F8 restores it; F6 resets. All connected controllers operate player one; local multiplayer is not included in this initial port.",
+    "license": "GPL-2.0-only",
+    "links": [
+      {
+        "type": "source",
+        "url": "https://pinstant.ezmuze.co.uk/files/packages/org.pinstant.engine.sg1000/org.pinstant.engine.sg1000-3.tar.zst",
+        "label": "Complete corresponding source in the engine package"
+      }
+    ],
+    "media": {
+      "icon": "media/icon.png",
+      "hero": "media/hero.png",
+      "logo": "media/logo.png",
+      "card": "media/card.png",
+      "cover": "media/cover.png"
+    },
+    "type": "engine",
+    "provides": [
+      {
+        "format": "sg1000",
+        "name": "SG-1000",
+        "kind": "system",
+        "extensions": [
+          ".sg"
+        ],
+        "format_api": 1,
+        "system": {
+          "name": "SG-1000",
+          "maker": "Sega",
+          "year": 1983,
+          "generation": 3,
+          "description": "SG-1000 cartridge games, emulated locally on Pinstant.",
+          "media": {
+            "icon": "media/systems/sg1000/icon.png",
+            "hero": "media/systems/sg1000/hero.png",
+            "logo": "media/systems/sg1000/logo.png",
+            "card": "media/systems/sg1000/card.png"
+          }
+        }
+      }
+    ]
+  },
+  "build": {
+    "sources": [
+      "../../src/libretro-engine.c",
+      "../../src/state.c",
+      "../../vendor/smsplus/source/loadrom.c",
+      "../../vendor/smsplus/source/memz80.c",
+      "../../vendor/smsplus/source/pio.c",
+      "../../vendor/smsplus/source/render.c",
+      "../../vendor/smsplus/source/sms.c",
+      "../../vendor/smsplus/source/system.c",
+      "../../vendor/smsplus/source/tms.c",
+      "../../vendor/smsplus/source/vdp.c",
+      "../../vendor/smsplus/source/cpu_cores/z80/z80.c",
+      "../../vendor/smsplus/source/sound/fmintf.c",
+      "../../vendor/smsplus/source/sound/sound.c",
+      "../../vendor/smsplus/source/sound/ym2413.c",
+      "../../vendor/smsplus/source/sound/crabemu_sn76489/sn76489.c",
+      "../../vendor/smsplus/source/ports/libretro/smsplus_libretro.c",
+      "../../vendor/smsplus/source/ports/libretro/libretro-common/streams/memory_stream.c",
+      "../../src/main.c"
+    ],
+    "include": [
+      "../../vendor/smsplus/source",
+      "../../vendor/smsplus/source/ports/libretro",
+      "../../vendor/smsplus/source/ports/libretro/libretro-common/include",
+      "../../vendor/smsplus/source/sound",
+      "../../vendor/smsplus/source/sound/crabemu_sn76489",
+      "../../vendor/smsplus/source/sound_output",
+      "../../vendor/smsplus/source/cpu_cores/z80",
+      "../../src"
+    ],
+    "defines": [
+      "USE_Z80",
+      "NOZIP_SUPPORT",
+      "__LIBRETRO__",
+      "INLINE=inline",
+      "LSB_FIRST",
+      "ALIGN_DWORD",
+      "NOYUV",
+      "PINSTANT_SG1000",
+      "EM_SYSTEM=3",
+      "EM_MANUAL_STATES=1",
+      "PINSTANT_NATIVE"
+    ],
+    "cflags": [
+      "-O3",
+      "-fwrapv",
+      "-fno-strict-aliasing"
+    ],
+    "libs": [],
+    "stack_size": 2097152,
+    "data": [
+      {
+        "from": "../../source/engine-source.zip",
+        "to": "source/engine-source.zip"
+      },
+      {
+        "from": "../../THIRD_PARTY.md",
+        "to": "source/THIRD_PARTY.md"
+      }
+    ],
+    "licenses": [
+      "../../licenses/Pinstant-MIT.txt",
+      "../../licenses/ARTWORK.txt",
+      "../../artwork/fonts/OFL.txt",
+      "../../vendor/smsplus/docs/license",
+      "../../licenses/SMSPlus-Z80-BSD-3-Clause.txt"
+    ]
+  }
+}

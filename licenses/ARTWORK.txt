@@ -1,0 +1,31 @@
+Pinstant retro engine artwork credits
+
+Geometric cartridge illustration and package composition: mad ninja / Pinstant,
+MIT, as provided by this repository's LICENSE.
+
+Supporting typeface: Plus Jakarta Sans, Copyright 2020 The Plus Jakarta Sans
+Project Authors (https://github.com/tokotype/PlusJakartaSans), SIL Open Font
+License 1.1. The complete font licence accompanies the engine.
+
+Console wordmarks identify the emulated systems. Their original proportions,
+lettering and colours are preserved. Manufacturer endorsement is not implied.
+The following Commons pages list these text/geometry logos as PD-textlogo;
+that stated copyright status does not waive trademark rights.
+
+Game Boy Advance: Nintendo. Vector conversion credited to Nuno Nogueira.
+https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_logo.svg
+
+PC Engine: NEC.
+https://commons.wikimedia.org/wiki/File:PC_engine_logo_red.svg
+
+SG-1000: Sega; vector credited to Abani79.
+https://commons.wikimedia.org/wiki/File:SG-1000_Logo.svg
+
+Neo Geo Pocket Color: SNK; vector credited to Namcokid47.
+https://commons.wikimedia.org/wiki/File:Neo_Geo_Pocket_Color_logo.svg
+
+Atari Lynx: Atari. Original gold wordmark supplied by the project owner.
+
+Original files, source-page records and hashes are retained in artwork/systems/
+in the source repository. These credits cover engine artwork; individual games
+have their own source artwork, licences and credits.

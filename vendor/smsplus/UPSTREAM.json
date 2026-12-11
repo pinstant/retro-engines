@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/libretro/smsplus-gx",
+  "commit": "ebb3fe198834b655162aed6a58cba270ff3de508",
+  "patches": [
+    "Pinstant SG-1000 state contains no process pointers or absent FM-device context; restore current Z80 tables.",
+    "Initialise padding when loading short homebrew ROMs."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "system": 2,
+  "core": "handy",
+  "sources": [
+    "src/libretro-engine.c",
+    "src/retro-files.c",
+    "src/state.c",
+    "vendor/handy/lynx/lynxdec.cpp",
+    "vendor/handy/lynx/cart.cpp",
+    "vendor/handy/lynx/memmap.cpp",
+    "vendor/handy/lynx/mikie.cpp",
+    "vendor/handy/lynx/ram.cpp",
+    "vendor/handy/lynx/rom.cpp",
+    "vendor/handy/lynx/susie.cpp",
+    "vendor/handy/lynx/system.cpp",
+    "vendor/handy/lynx/eeprom.cpp",
+    "vendor/handy/libretro/libretro.cpp",
+    "vendor/handy/blip/Blip_Buffer.cpp",
+    "vendor/handy/blip/Stereo_Buffer.cpp",
+    "vendor/handy/libretro-common/compat/compat_strl.c",
+    "vendor/handy/libretro-common/compat/compat_posix_string.c"
+  ],
+  "include": [
+    "vendor/handy/.",
+    "vendor/handy/lynx",
+    "vendor/handy/libretro",
+    "vendor/handy/libretro-common/include",
+    "src"
+  ],
+  "defines": [
+    "FRONTEND_SUPPORTS_XRGB8888",
+    "WANT_CRC32",
+    "EM_SYSTEM=2",
+    "EM_MANUAL_STATES=0"
+  ]
+}

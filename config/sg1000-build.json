@@ -1,0 +1,45 @@
+{
+  "system": 3,
+  "core": "smsplus",
+  "sources": [
+    "src/libretro-engine.c",
+    "src/state.c",
+    "vendor/smsplus/source/loadrom.c",
+    "vendor/smsplus/source/memz80.c",
+    "vendor/smsplus/source/pio.c",
+    "vendor/smsplus/source/render.c",
+    "vendor/smsplus/source/sms.c",
+    "vendor/smsplus/source/system.c",
+    "vendor/smsplus/source/tms.c",
+    "vendor/smsplus/source/vdp.c",
+    "vendor/smsplus/source/cpu_cores/z80/z80.c",
+    "vendor/smsplus/source/sound/fmintf.c",
+    "vendor/smsplus/source/sound/sound.c",
+    "vendor/smsplus/source/sound/ym2413.c",
+    "vendor/smsplus/source/sound/crabemu_sn76489/sn76489.c",
+    "vendor/smsplus/source/ports/libretro/smsplus_libretro.c",
+    "vendor/smsplus/source/ports/libretro/libretro-common/streams/memory_stream.c"
+  ],
+  "include": [
+    "vendor/smsplus/source",
+    "vendor/smsplus/source/ports/libretro",
+    "vendor/smsplus/source/ports/libretro/libretro-common/include",
+    "vendor/smsplus/source/sound",
+    "vendor/smsplus/source/sound/crabemu_sn76489",
+    "vendor/smsplus/source/sound_output",
+    "vendor/smsplus/source/cpu_cores/z80",
+    "src"
+  ],
+  "defines": [
+    "USE_Z80",
+    "NOZIP_SUPPORT",
+    "__LIBRETRO__",
+    "INLINE=inline",
+    "LSB_FIRST",
+    "ALIGN_DWORD",
+    "NOYUV",
+    "PINSTANT_SG1000",
+    "EM_SYSTEM=3",
+    "EM_MANUAL_STATES=1"
+  ]
+}
